@@ -16,3 +16,18 @@ class Library:
 
     def get_book(self, book_id: str):
         return self.books.get(book_id, None)
+# src/library.py (add these methods to Library class)
+
+    def borrow_book(self, book_id: str):
+        book = self.get_book(book_id)
+        if not book:
+            raise ValueError("Book does not exist.")
+        if book["status"] == "Borrowed":
+            raise ValueError("Book is already borrowed.")
+        book["status"] = "Borrowed"
+
+    def return_book(self, book_id: str):
+        book = self.get_book(book_id)
+        if not book:
+            raise ValueError("Book does not exist.")
+        book["status"] = "Available"

@@ -22,3 +22,20 @@ class TestLibrary(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+# tests/test_library.py (add Sprint-2 tests)
+    def test_borrow_available_book(self):
+        self.library.add_book("B002", "Data Science", "Bob")
+        self.library.borrow_book("B002")
+        self.assertEqual(self.library.get_book("B002")["status"], "Borrowed")
+
+    def test_borrow_unavailable_book(self):
+        self.library.add_book("B003", "AI Basics", "Carol")
+        self.library.borrow_book("B003")
+        with self.assertRaises(ValueError):
+            self.library.borrow_book("B003")
+
+    def test_return_book(self):
+        self.library.add_book("B004", "ML Intro", "Dave")
+        self.library.borrow_book("B004")
+        self.library.return_book("B004")
+        self.assertEqual(self.library.get_book("B004")["status"], "Available")
